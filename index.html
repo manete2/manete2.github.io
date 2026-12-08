@@ -5,44 +5,77 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manete 2 · Baixar</title>
 <meta name="description" content="Manete 2: todos os seus jogos de PC num lugar só. Grátis para Windows 10 e 11.">
-<link rel="icon" href="icone.png">
+<link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3a2a7a 0%,#141027 55%,#0c0a18 100%) fixed;color:#fff;display:flex;justify-content:center}
-main{max-width:860px;width:100%;padding:56px 24px 28px;text-align:center}
-.lg{font-size:13px;letter-spacing:.2em;color:#b9a8ff;margin:0}
-.lg img{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
-h1{font-size:clamp(32px,6vw,52px);margin:10px 0 6px;font-weight:600}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3a2a7a 0%,#161032 55%,#0c0a18 100%) fixed;color:#fff;overflow-x:hidden}
+#ceu{position:fixed;inset:0;pointer-events:none;z-index:0}
+#ceu span{position:absolute;border-radius:50%;background:#fff;animation:pisca 3s infinite}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:48px 24px 28px;text-align:center}
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pisca{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes brilho{0%{left:-60%}60%,100%{left:130%}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes pula{0%{transform:scale(.6) rotate(-20deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.en{opacity:0;animation:sobe .8s cubic-bezier(.2,.8,.2,1) forwards}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}.d5{animation-delay:.64s}.d6{animation-delay:.78s}
+.logo{position:relative;width:200px;height:200px;margin:0 auto}
+.logo:before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,#28d7f0,#6c4cf0,#ff9f2e,#ffd166,#28d7f0);animation:gira 6s linear infinite;opacity:.85}
+.logo:after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#1d1540}
+.logo img{position:absolute;inset:0;width:200px;height:200px;z-index:1;animation:flutua 3.4s ease-in-out infinite}
+.nome{font-size:13px;letter-spacing:.4em;color:#b9a8ff;font-weight:600;margin:22px 0 0}
+h1{font-size:clamp(34px,6.4vw,58px);margin:8px 0 8px;font-weight:700;letter-spacing:-1px;line-height:1.1}
 h1 em{color:#ffd166;font-style:normal}
-.sub{font-size:18px;color:#d8d0ff;margin:0 0 28px}
-.btn{display:inline-block;background:#6c4cf0;color:#fff;text-decoration:none;border-radius:14px;padding:16px 30px;font-size:19px;font-weight:600;box-shadow:0 8px 26px rgba(108,76,240,.45)}
-.btn:hover,.btn:focus-visible{background:#7d60ff;outline:none}
-.mini{font-size:13px;color:#a99fd6;margin:10px 0 34px}
-.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;text-align:left;margin:0 0 24px}
-.cd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px}
-.cd b{display:block;font-size:15px;margin-bottom:5px}.cd span{font-size:14px;color:#cfc7f2;line-height:1.4}
-.av{font-size:13px;color:#cfc7f2;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.25);border-radius:10px;padding:11px 14px;text-align:left;margin:0 0 22px;line-height:1.45}
+.sub{font-size:clamp(16px,2.4vw,19px);color:#d8d0ff;margin:0 0 26px}
+.btn{position:relative;overflow:hidden;display:inline-flex;gap:10px;align-items:center;background:#6c4cf0;color:#fff;text-decoration:none;border-radius:16px;padding:17px 32px;font-size:19px;font-weight:700;box-shadow:0 10px 30px rgba(108,76,240,.5);transition:transform .2s,background .2s}
+.btn:hover,.btn:focus-visible{transform:scale(1.05);background:#7d60ff;outline:none}
+.btn:after{content:"";position:absolute;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:brilho 2.6s infinite}
+.btn svg{width:22px;height:22px}
+.mini{font-size:13px;color:#a99fd6;margin:11px 0 0}
+.faixa{overflow:hidden;width:100vw;margin:34px 0 26px calc(50% - 50vw);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding:11px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.faixa div{display:flex;width:max-content;animation:corre 22s linear infinite;font-size:14px;font-weight:600;letter-spacing:.12em;color:#cfc7f2}
+.faixa span{padding-right:.6em;white-space:nowrap}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;text-align:left}
+.cd{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;transition:transform .25s,background .25s}
+.cd:hover{transform:translateY(-6px) rotate(-1deg);background:rgba(255,255,255,.09)}
+.cd:hover .ic{animation:pula .5s}
+.ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd b{display:block;font-size:16px;margin:12px 0 6px}
+.cd span{font-size:14px;color:#cfc7f2;line-height:1.45}
+.av{font-size:13px;color:#cfc7f2;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.25);border-radius:12px;padding:12px 15px;text-align:left;margin:22px 0 20px;line-height:1.45}
 footer{font-size:13px;color:#8f86bd}
 footer a{color:#b9a8ff}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.en{opacity:1}}
 </style>
 </head>
 <body>
+<div id="ceu" aria-hidden="true"></div>
 <main>
-<p class="lg"><img src="icone.png" alt="">MANETE 2</p>
-<h1>O próximo universo é <em>seu.</em></h1>
-<p class="sub">Todos os seus jogos de PC num lugar só. Pai e filho no mesmo time.</p>
-<a class="btn" id="baixar" href="https://github.com/manete2/manete2-atualizacoes/releases/latest/download/Manete2-Setup.exe">⬇ Baixar o Manete 2</a>
+<div class="logo en"><img src="logo.png" alt="Manete 2"></div>
+<p class="nome en d1">MANETE 2</p>
+<h1 class="en d2">O próximo universo é <em>seu.</em></h1>
+<p class="sub en d3">Todos os seus jogos de PC num lugar só. Pai e filho no mesmo time.</p>
+<div class="en d4">
+<a class="btn" id="baixar" href="https://github.com/manete2/manete2-atualizacoes/releases/latest/download/Manete2-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>Baixar o Manete 2</a>
 <p class="mini">Grátis · Windows 10 e 11<span id="versao"></span></p>
-<div class="gr">
-<div class="cd"><b>🎮 Uma biblioteca só</b><span>Steam, Epic, GOG, Xbox, EA, Ubisoft, Rockstar e Amazon. Você entra nas suas contas e tudo carrega.</span></div>
-<div class="cd"><b>🛡️ Guardião</b><span>O pai decide quando e quanto o filho joga.</span></div>
-<div class="cd"><b>🏆 Liga e desafios</b><span>Zerados, notas e desafios de cada um da família.</span></div>
-<div class="cd"><b>💰 Menor preço</b><span>Lista de desejos com o menor preço das lojas.</span></div>
+</div>
+<div class="faixa en d5" aria-label="Lojas: Steam, Epic, GOG, Xbox, EA, Ubisoft, Rockstar e Amazon"><div><span>STEAM · EPIC · GOG · XBOX · EA · UBISOFT · ROCKSTAR · AMAZON ·</span><span>STEAM · EPIC · GOG · XBOX · EA · UBISOFT · ROCKSTAR · AMAZON ·</span></div></div>
+<div class="gr en d6">
+<div class="cd"><div class="ic" style="background:rgba(40,215,240,.14);color:#5ee6f7"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17.5" cy="13" r=".6"/></svg></div><b>Uma biblioteca só</b><span>Steam, Epic, GOG, Xbox, EA, Ubisoft, Rockstar e Amazon. Você entra nas suas contas e tudo carrega.</span></div>
+<div class="cd"><div class="ic" style="background:rgba(108,76,240,.22);color:#b9a8ff"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><b>Guardião</b><span>O pai decide quando e quanto o filho joga.</span></div>
+<div class="cd"><div class="ic" style="background:rgba(255,209,102,.14);color:#ffd166"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><b>Liga e desafios</b><span>Zerados, notas e desafios de cada um da família.</span></div>
+<div class="cd"><div class="ic" style="background:rgba(255,159,46,.14);color:#ffb35c"><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></div><b>Menor preço</b><span>Lista de desejos com o menor preço das lojas.</span></div>
 </div>
 <div class="av">Ao abrir o instalador, o Windows pode mostrar "O Windows protegeu o computador". Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</div>
-<footer><a href="privacidade.html">Política de privacidade</a> · Feito no Brasil 🇧🇷</footer>
+<footer><a href="privacidade.html">Política de privacidade</a></footer>
 </main>
+<script>
+(function(){var c=document.getElementById('ceu');for(var i=0;i<70;i++){var s=document.createElement('span'),z=Math.random()*2+1;s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-duration:'+(1.5+Math.random()*3)+'s;animation-delay:'+Math.random()*3+'s';c.appendChild(s)}})();
+</script>
 <script src="versao.js"></script>
 </body>
 </html>
