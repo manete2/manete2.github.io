@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://csphspprxyzikbdufrno.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Manete 2 · Aplicativos conectados</title>
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3a2a7a 0%,#141027 55%,#0c0a18 100%) fixed;color:#fff}
+main{max-width:460px;margin:0 auto;padding:40px 20px 28px}
+.lg{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-weight:600;color:#d8d0ff}
+.lg img{width:40px;height:40px}
+section{background:#1d1740;border:1px solid #3b3170;border-radius:16px;padding:26px}
+h1{font-size:25px;line-height:1.25;margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+p,li{font-size:15px;line-height:1.5;color:#d8d0ff;margin:0 0 14px}
+h2{font-size:15px;margin:18px 0 6px;color:#ffd166;font-weight:600}
+ul{margin:0;padding-left:20px}
+li{margin:0 0 5px}
+b{color:#fff;overflow-wrap:anywhere}
+button{display:block;width:100%;min-height:48px;border:0;border-radius:12px;padding:12px 16px;font:600 16px "Segoe UI",system-ui,sans-serif;cursor:pointer;margin:10px 0 0;background:#6c4cf0;color:#fff}
+button:hover{background:#7d60ff}
+button.dois{background:transparent;border:1px solid #7566b8;color:#fff}
+button.dois:hover{background:#2b2358}
+button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.nota{font-size:13px;color:#b5abe0;margin:16px 0 0}
+.aviso{border:1px solid #ffd166;border-radius:10px;padding:10px 12px;color:#ffe6a8;font-size:14px}
+footer{text-align:center;font-size:13px;margin-top:20px}
+a{color:#b9a8ff}
+[hidden]{display:none!important}
+
+main{max-width:560px}
+.ap{border-top:1px solid #3b3170;padding:16px 0}
+.ap p{margin:4px 0 0;font-size:14px}
+.ap button{width:auto;min-height:44px;margin-top:12px}
+#consultas{list-style:none;padding:0;max-height:260px;overflow-y:auto}
+#consultas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;padding:6px 0;border-top:1px solid #2b2358}
+#consultas time{color:#b5abe0}
+button.perigo{background:#a32638}
+button.perigo:hover{background:#bd3046}
+</style>
+</head>
+<body>
+<main>
+<p class="lg"><img src="logo.png" alt="">Manete 2</p>
+<section id="espera" role="status"><h1>Abrindo…</h1><p>Só um instante.</p></section>
+<section id="login" hidden>
+<h1>Aplicativos conectados</h1>
+<p>Entre para ver quem tem acesso à sua conta e tirar o acesso de quem quiser.</p>
+<button type="button" id="steam">Entrar com a Steam</button>
+<button type="button" id="google" class="dois">Entrar com o Google</button>
+</section>
+<section id="painel" hidden>
+<h1>Aplicativos conectados</h1>
+<p>Conta de <b id="nome"></b></p>
+<p id="aviso" role="status" class="aviso" hidden></p>
+<div id="lista"></div>
+<h2>Últimas consultas</h2>
+<ul id="consultas"></ul>
+<p class="nota">O registro mostra o aplicativo, o tipo de consulta e a hora. Cada linha some depois de 90 dias.</p>
+<div id="apagar1"><button type="button" class="dois" id="apagar">Apagar os dados do conector</button></div>
+<div id="apagar2" hidden><p class="aviso">Isso desconecta todos os aplicativos e apaga o registro de consultas. Seus jogos e sua conta do Manete 2 continuam iguais. Não dá para desfazer.</p>
+<button type="button" class="perigo" id="apagarSim">Apagar agora</button><button type="button" class="dois" id="apagarNao">Cancelar</button></div>
+</section>
+<section id="erro" role="alert" hidden><h1 id="erroTitulo"></h1><p id="erroTexto"></p><button type="button" id="denovo">Tentar de novo</button></section>
+<footer><a href="privacidade.html#conector">Política de privacidade</a> · <a href="termos.html">Termos</a></footer>
+</main>
+<script src="aplicativos.js"></script>
+</body>
+</html>
