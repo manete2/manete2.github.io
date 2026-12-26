@@ -1,0 +1,16 @@
+{
+  "issuer": "https://manete2.github.io",
+  "authorization_endpoint": "https://manete2.github.io/conectar.html",
+  "token_endpoint": "https://csphspprxyzikbdufrno.supabase.co/functions/v1/conector/token",
+  "registration_endpoint": "https://csphspprxyzikbdufrno.supabase.co/functions/v1/conector/registrar",
+  "revocation_endpoint": "https://csphspprxyzikbdufrno.supabase.co/functions/v1/conector/revogar",
+  "scopes_supported": ["biblioteca:ler", "atividade:ler", "listas:ler", "perfis:ler"],
+  "response_types_supported": ["code"],
+  "response_modes_supported": ["query"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint_auth_methods_supported": ["none"],
+  "revocation_endpoint_auth_methods_supported": ["none"],
+  "client_id_metadata_document_supported": true,
+  "authorization_response_iss_parameter_supported": true
+}
